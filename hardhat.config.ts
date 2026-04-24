@@ -25,6 +25,7 @@ task("accounts", "Prints the list of accounts", async (taskArgs, hre) => {
 const {
   TESTNET_PRIVATE_KEY: testnetPrivateKey,
   MAINNET_PRIVATE_KEY: mainnetPrivateKey,
+  INFURA_PROJECT_ID: infuraProjectId,
 } = process.env;
 const reportGas = process.env.REPORT_GAS;
 
@@ -37,15 +38,15 @@ const reportGas = process.env.REPORT_GAS;
 module.exports = {
   networks: {
     "sepolia": {
-      url: "https://eth-sepolia.public.blastapi.io",
+      url: `https://sepolia.infura.io/v3/${infuraProjectId}`,
       chainId: 11155111,
-      accounts: [testnetPrivateKey],
-      timeout: 40000,
+      accounts: testnetPrivateKey ? [testnetPrivateKey] : [],
+      timeout: 120000,
     },
     "ethereum": {
       url: "https://eth-mainnet.public.blastapi.io",
       chainId: 1,
-      accounts: [mainnetPrivateKey],
+      accounts: mainnetPrivateKey ? [mainnetPrivateKey] : [],
       timeout: 60000,
     }
   },

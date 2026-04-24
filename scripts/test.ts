@@ -3,9 +3,10 @@ import { Counter } from "../typechain";
 
 async function main() {
   const [deployer] = await ethers.getSigners();
-  console.log("Deploying contracts with the account: ", deployer.address);
+  console.log("Deploying contracts with the account:", deployer.address);
 
   const counter: Counter = await ethers.getContract("Counter");
+
   const tx = await counter.increment();
   await tx.wait();
 
